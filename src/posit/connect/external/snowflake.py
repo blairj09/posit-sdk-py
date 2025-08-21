@@ -42,8 +42,9 @@ class ConnectAuthenticator:
     import snowflake.connector
     from posit.connect.external.snowflake import ConnectAuthenticator
 
-    # Get session token from Connect headers
-    session_token = os.environ.get("POSIT_CONNECT_USER_SESSION_TOKEN")
+    # Get session token from Connect headers (this example assumes you have access to them)  
+    # In a real app, you'd get this from your framework's request context
+    session_token = request.headers.get("Posit-Connect-User-Session-Token")  # Example
     auth = ConnectAuthenticator(user_session_token=session_token)
     
     con = snowflake.connector.connect(
@@ -175,8 +176,9 @@ class PositAuthenticator(ConnectAuthenticator):
     import snowflake.connector
     from posit.connect.external.snowflake import PositAuthenticator
 
-    # Get session token from Connect environment
-    session_token = os.environ.get("POSIT_CONNECT_USER_SESSION_TOKEN")
+    # Get session token from Connect headers (this example assumes you have access to them)
+    # In a real app, you'd get this from your framework's request context
+    session_token = request.headers.get("Posit-Connect-User-Session-Token")  # Example
     auth = PositAuthenticator(
         local_authenticator="EXTERNALBROWSER", 
         user_session_token=session_token
@@ -281,7 +283,9 @@ def snowflake_config(
     from posit.workbench.external.snowflake import WorkbenchAuthenticator
 
     def get_connection():
-        session_token = os.environ.get("POSIT_CONNECT_USER_SESSION_TOKEN")
+        # Get session token from Connect headers (this example assumes you have access to them)
+        # In a real app, you'd get this from your framework's request context  
+        session_token = request.headers.get("Posit-Connect-User-Session-Token")  # Example
         config = snowflake_config(
             posit_default_authenticator={"authenticator": "EXTERNALBROWSER"},
             posit_workbench_authenticator=WorkbenchAuthenticator(),
